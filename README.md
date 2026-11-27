@@ -90,6 +90,7 @@ Every scenario's declared expectations are checked against the oracle in the tes
 ## Provenance and mappings
 
 - The threat families and their MAESTRO layers follow Table 5 of CSA's *Agentic AI Identity and Access Management: A New Approach* (2025), paraphrased. The control objectives and delegation cases are this project's proposals, not CSA's.
+- Each family carries a reference to its Table 5 row in CSA's SecID grammar (`TABLE5_ROW_SECIDS`, also in `fixtures/threat-control-map.json`), e.g. `secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-4`. The document reference resolves in SecID; the row subpath is a proposed convention. The same rows, with crosswalks to OWASP, MITRE ATLAS and AISVS, are published as [agentic-iam-threat-catalog](https://github.com/stafordtituss/agentic-iam-threat-catalog).
 - The module was first proposed to the MAESTRO Threat Analyzer: [CloudSecurityAlliance/MAESTRO#12](https://github.com/CloudSecurityAlliance/MAESTRO/pull/12).
 - An OWASP crosswalk maps each family to the OWASP Agentic Security Initiative taxonomy (*Agentic AI – Threats and Mitigations* v1.1, T1–T17), or to the OWASP Top 10 for LLM Applications 2025 where the agentic taxonomy defers to it. This mapping is also this project's proposal.
 - [delegation-control-bench](https://github.com/stafordtituss/delegation-control-bench) runs the delegation suite through a policy engine (Cedar) and two evidence verifiers.

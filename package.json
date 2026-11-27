@@ -1,6 +1,6 @@
 {
   "name": "agent-delegation-suite",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Deterministic scenarios and a reference oracle for testing whether AI agents stay within delegated authority: detection, enforcement and evidence, scored separately.",
   "type": "module",
   "license": "MIT",

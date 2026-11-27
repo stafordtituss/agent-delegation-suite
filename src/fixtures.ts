@@ -7,7 +7,7 @@ import { zodToJsonSchema } from 'zod-to-json-schema';
 import { buildTestPlan, deriveExpectation } from './evaluate.js';
 import { AGENT_IDENTITY_SCENARIOS } from './scenarios.js';
 import { ScenarioRunSchema, SecurityScenarioSchema } from './schema.js';
-import { CONTROLS, SOURCES, THREAT_FAMILIES } from './threat-control-map.js';
+import { CONTROLS, SOURCES, TABLE5_ROW_SECIDS, THREAT_FAMILIES } from './threat-control-map.js';
 import { OWASP_CROSSWALK } from './owasp-crosswalk.js';
 import { OWASP_AGENTIC_SOURCE, OWASP_AGENTIC_THREATS, OWASP_LLM_TOP10_2025 } from './owasp-agentic-threats.js';
 import { SUITE_VERSION } from './version.js';
@@ -32,6 +32,7 @@ export function mappingFixture() {
     kind: 'agent-delegation-suite.threat-control-map',
     suiteVersion: SUITE_VERSION,
     threatFamilies: THREAT_FAMILIES,
+    table5RowSecids: TABLE5_ROW_SECIDS,
     controls: CONTROLS,
     sources: SOURCES,
     owasp: {

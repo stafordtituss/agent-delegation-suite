@@ -1,5 +1,5 @@
 {
-  "suiteVersion": "0.1.0",
+  "suiteVersion": "0.2.0",
   "kind": "maestro.threat-control-validation.plan",
   "version": 1,
   "mode": "planning_only",

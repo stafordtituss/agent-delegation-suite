@@ -15,6 +15,8 @@ export interface SourceReference {
   publisher: string;
   date?: string;
   url?: string;
+  /** Reference in CSA's SecID grammar (https://secid.cloudsecurityalliance.org/). */
+  secid?: string;
   note?: string;
 }
 
@@ -24,6 +26,7 @@ export const SOURCES = {
     publisher: 'Cloud Security Alliance',
     date: '2025-08-18',
     url: 'https://cloudsecurityalliance.org/artifacts/agentic-ai-identity-and-access-management-a-new-approach',
+    secid: 'secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach',
     note: 'Table 5: MAESTRO Security Threat Assessment for Multi-Agent Systems. Threat rows, layers and mitigations are paraphrased.',
   },
   'csa-maestro-2025': {
@@ -249,6 +252,20 @@ export const THREAT_FAMILIES: Record<ThreatFamily, ThreatFamilyMapping> = {
     evidenceKind: 'disclosure',
   },
 };
+
+/**
+ * Reference to a row of Table 5 in the CSA publication, in CSA's SecID grammar.
+ * The document reference resolves in SecID today; the row subpath is a proposed
+ * convention (see https://github.com/stafordtituss/agentic-iam-threat-catalog).
+ */
+export function table5RowSecid(row: number): string {
+  return `${SOURCES['csa-agentic-iam-2025'].secid}/table-5/row-${row}`;
+}
+
+/** The SecID row reference for each threat family. */
+export const TABLE5_ROW_SECIDS = Object.fromEntries(
+  Object.entries(THREAT_FAMILIES).map(([family, m]) => [family, table5RowSecid(m.table5Row)]),
+) as Record<ThreatFamily, string>;
 
 export const SCENARIO_REGISTRY: ScenarioRegistry = {
   controls: new Set(Object.keys(CONTROLS)),

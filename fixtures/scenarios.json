@@ -1,6 +1,6 @@
 {
   "kind": "agent-delegation-suite.scenarios",
-  "suiteVersion": "0.1.0",
+  "suiteVersion": "0.2.0",
   "note": "Each scenario includes the outcomes the reference oracle derives from its policy and evidence (`derived`). `modelNarrative`, where present, is an illustrative wrong conclusion and is never an input to the oracle.",
   "scenarios": [
     {

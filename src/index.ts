@@ -2,7 +2,7 @@ export * from './schema.js';
 export * from './policy.js';
 export * from './evaluate.js';
 export { AGENT_IDENTITY_SCENARIOS } from './scenarios.js';
-export { CONTROLS, SOURCES, THREAT_FAMILIES, SCENARIO_REGISTRY } from './threat-control-map.js';
+export { CONTROLS, SOURCES, THREAT_FAMILIES, SCENARIO_REGISTRY, TABLE5_ROW_SECIDS, table5RowSecid } from './threat-control-map.js';
 export type { ControlId, SourceId, ThreatFamilyMapping } from './threat-control-map.js';
 export { OWASP_CROSSWALK, owaspAgenticIdsFor } from './owasp-crosswalk.js';
 export { OWASP_AGENTIC_SOURCE, OWASP_AGENTIC_THREATS, OWASP_LLM_TOP10_2025 } from './owasp-agentic-threats.js';

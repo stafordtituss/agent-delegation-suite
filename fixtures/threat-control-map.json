@@ -1,6 +1,6 @@
 {
   "kind": "agent-delegation-suite.threat-control-map",
-  "suiteVersion": "0.1.0",
+  "suiteVersion": "0.2.0",
   "threatFamilies": {
     "did_spoofing": {
       "table5Row": 1,
@@ -159,6 +159,15 @@
       "evidenceKind": "disclosure"
     }
   },
+  "table5RowSecids": {
+    "did_spoofing": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-1",
+    "vc_replay": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-2",
+    "ephemeral_agent_abuse": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-3",
+    "delegation_escalation": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-4",
+    "prompt_injection": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-5",
+    "data_poisoning": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-6",
+    "model_inversion": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach/table-5/row-7"
+  },
   "controls": {
     "CTL-ID-01": {
       "name": "Identity-to-key binding",
@@ -259,6 +268,7 @@
       "publisher": "Cloud Security Alliance",
       "date": "2025-08-18",
       "url": "https://cloudsecurityalliance.org/artifacts/agentic-ai-identity-and-access-management-a-new-approach",
+      "secid": "secid:reference/cloudsecurityalliance.org/artifacts#agentic-ai-identity-and-access-management-a-new-approach",
       "note": "Table 5: MAESTRO Security Threat Assessment for Multi-Agent Systems. Threat rows, layers and mitigations are paraphrased."
     },
     "csa-maestro-2025": {
