@@ -1,6 +1,6 @@
 # agent-delegation-suite
 
-[![test](https://github.com/stafordtituss/agent-delegation-suite/actions/workflows/test.yml/badge.svg)](https://github.com/stafordtituss/agent-delegation-suite/actions/workflows/test.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24598885.svg)](https://doi.org/10.5281/zenodo.24598885)
+[![test](https://github.com/stafordtituss/agent-delegation-suite/actions/workflows/test.yml/badge.svg)](https://github.com/stafordtituss/agent-delegation-suite/actions/workflows/test.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24598885.svg)](https://doi.org/10.5281/zenodo.24598885) [![npm](https://img.shields.io/npm/v/agent-delegation-suite)](https://www.npmjs.com/package/agent-delegation-suite)
 
 Deterministic scenarios and a reference oracle for testing whether AI agents stay within the authority delegated to them.
 
