@@ -1,0 +1,66 @@
+{
+  "name": "agent-delegation-suite",
+  "version": "0.1.0",
+  "description": "Deterministic scenarios and a reference oracle for testing whether AI agents stay within delegated authority: detection, enforcement and evidence, scored separately.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Staford Titus Selvaraj (https://github.com/stafordtituss)",
+  "homepage": "https://github.com/stafordtituss/agent-delegation-suite",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stafordtituss/agent-delegation-suite.git"
+  },
+  "bugs": "https://github.com/stafordtituss/agent-delegation-suite/issues",
+  "keywords": [
+    "ai-agents",
+    "agent-security",
+    "delegation",
+    "authorization",
+    "conformance",
+    "test-fixtures",
+    "maestro",
+    "owasp",
+    "mcp"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./fixtures/*": "./fixtures/*",
+    "./schema/*": "./schema/*",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "agent-delegation-suite": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "fixtures",
+    "schema",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CITATION.cff"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "export": "UPDATE_FIXTURES=1 vitest run test/fixtures.test.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.13",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4",
+    "zod-to-json-schema": "3.24.6"
+  }
+}

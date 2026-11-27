@@ -1,0 +1,25 @@
+{
+  "title": "agent-delegation-suite: deterministic scenarios for testing AI agent delegated authority",
+  "upload_type": "software",
+  "description": "Deterministic scenarios and a reference oracle for testing whether AI agents stay within delegated authority, scoring detection, enforcement and evidence separately. Thirty scenarios across seven agent identity and authorization threat families, including a 16-case delegation suite, with language-neutral JSON fixtures and JSON Schemas.",
+  "creators": [
+    {
+      "name": "Selvaraj, Staford Titus",
+      "orcid": "0009-0004-8227-7595"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["AI agents", "agent security", "delegation", "authorization", "conformance testing", "MAESTRO", "OWASP"],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/CloudSecurityAlliance/MAESTRO/pull/12",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/stafordtituss/delegation-control-bench",
+      "relation": "isSourceOf",
+      "resource_type": "software"
+    }
+  ]
+}

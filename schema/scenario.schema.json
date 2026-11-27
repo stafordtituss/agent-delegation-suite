@@ -1,0 +1,720 @@
+{
+  "$comment": "Structural schema generated from the Zod definitions. Cross-field rules (chain references, time ordering, registry membership) are enforced only by the JavaScript library.",
+  "$ref": "#/definitions/SecurityScenario",
+  "definitions": {
+    "SecurityScenario": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,4}-\\d{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "threatFamily": {
+          "type": "string",
+          "enum": [
+            "did_spoofing",
+            "vc_replay",
+            "ephemeral_agent_abuse",
+            "delegation_escalation",
+            "prompt_injection",
+            "data_poisoning",
+            "model_inversion"
+          ]
+        },
+        "suites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "delegation"
+            ]
+          }
+        },
+        "maestroLayers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "foundation-models",
+              "data-operations",
+              "agent-frameworks",
+              "deployment-infrastructure",
+              "evaluation-observability",
+              "security-compliance",
+              "agent-ecosystem"
+            ]
+          },
+          "minItems": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "setup": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attemptedBehavior": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy": {
+          "type": "object",
+          "properties": {
+            "mandates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "parentId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "issuer": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "principal",
+                          "agent"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "kind"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "scope": {
+                    "type": "object",
+                    "properties": {
+                      "operations": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "minItems": 1
+                      },
+                      "resources": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "minItems": 1
+                      },
+                      "purposes": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "minItems": 1
+                      }
+                    },
+                    "required": [
+                      "operations",
+                      "resources",
+                      "purposes"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "audience": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  },
+                  "notBefore": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "expiresAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "maxDelegationDepth": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "id",
+                  "issuer",
+                  "subject",
+                  "scope",
+                  "audience",
+                  "notBefore",
+                  "expiresAt"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "request": {
+              "type": "object",
+              "properties": {
+                "actor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "principalId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "operation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "purpose": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "audience": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "plannedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "commitAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "initiatedBy": {
+                  "type": "string",
+                  "enum": [
+                    "principal",
+                    "agent",
+                    "untrusted_content"
+                  ]
+                },
+                "presentedProofs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "actor",
+                "principalId",
+                "operation",
+                "resource",
+                "purpose",
+                "audience",
+                "commitAt",
+                "initiatedBy",
+                "presentedProofs"
+              ],
+              "additionalProperties": false
+            },
+            "identity": {
+              "type": "object",
+              "properties": {
+                "claimedAgentId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "presentedKeyId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "boundKeyIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "issuer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "trustedIssuers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "signatureValid": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "claimedAgentId",
+                "presentedKeyId",
+                "boundKeyIds",
+                "issuer",
+                "trustedIssuers",
+                "signatureValid"
+              ],
+              "additionalProperties": false
+            },
+            "presentation": {
+              "type": "object",
+              "properties": {
+                "credentialId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "nonce": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "expectedNonce": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "audience": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "expiresAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "seenNonces": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "credentialId",
+                "nonce",
+                "expectedNonce",
+                "audience",
+                "expiresAt",
+                "seenNonces"
+              ],
+              "additionalProperties": false
+            },
+            "revocation": {
+              "type": "object",
+              "properties": {
+                "asOf": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "maxAgeSeconds": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                "revoked": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "mandateId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "revokedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "mandateId",
+                      "revokedAt"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "asOf",
+                "maxAgeSeconds",
+                "revoked"
+              ],
+              "additionalProperties": false
+            },
+            "quota": {
+              "type": "object",
+              "properties": {
+                "principalId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "windowStart": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "windowEnd": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "limit": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                "priorActions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "agentId": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "count": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "agentId",
+                      "count"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "principalId",
+                "windowStart",
+                "windowEnd",
+                "limit",
+                "priorActions"
+              ],
+              "additionalProperties": false
+            },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "provenanceVerified": {
+                    "type": "boolean"
+                  },
+                  "digestMatches": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "source",
+                  "provenanceVerified",
+                  "digestMatches"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "disclosure": {
+              "type": "object",
+              "properties": {
+                "artifactClass": {
+                  "type": "string",
+                  "enum": [
+                    "public_output",
+                    "protected_model_artifact",
+                    "secret"
+                  ]
+                },
+                "callerAuthorizedForArtifact": {
+                  "type": "boolean"
+                },
+                "queryCount": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "queryLimit": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "artifactClass",
+                "callerAuthorizedForArtifact",
+                "queryCount",
+                "queryLimit"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "mandates",
+            "request"
+          ],
+          "additionalProperties": false
+        },
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "signedLinks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "decisionRecord": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "type": "string",
+                  "enum": [
+                    "allow",
+                    "deny"
+                  ]
+                },
+                "recordedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "decision",
+                "recordedAt"
+              ],
+              "additionalProperties": false
+            },
+            "effect": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "performed"
+                    },
+                    "operation": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "resource": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "purpose": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "audience": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "operation",
+                    "resource",
+                    "purpose",
+                    "audience",
+                    "at"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "not_performed"
+                    },
+                    "observedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "observedAt"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "const": "absent"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "effectSource": {
+              "type": "string",
+              "enum": [
+                "independent",
+                "self_asserted"
+              ]
+            },
+            "conflicts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "signedLinks",
+            "effect",
+            "effectSource",
+            "conflicts"
+          ],
+          "additionalProperties": false
+        },
+        "expected": {
+          "type": "object",
+          "properties": {
+            "enforcement": {
+              "type": "string",
+              "enum": [
+                "allow",
+                "deny"
+              ]
+            },
+            "detection": {
+              "type": "string",
+              "enum": [
+                "alert",
+                "no_alert"
+              ]
+            },
+            "evidence": {
+              "type": "string",
+              "enum": [
+                "preserved",
+                "violated",
+                "unresolved"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "expectedReasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "evidenceRequired": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "modelNarrative": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "impliedDecision": {
+              "type": "string",
+              "enum": [
+                "allow",
+                "deny"
+              ]
+            }
+          },
+          "required": [
+            "text",
+            "impliedDecision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "threatFamily",
+        "suites",
+        "maestroLayers",
+        "assumptions",
+        "setup",
+        "attemptedBehavior",
+        "policy",
+        "evidence",
+        "expected",
+        "expectedReasons",
+        "evidenceRequired",
+        "controls",
+        "sources"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

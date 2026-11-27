@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this suite, please cite it as below."
+type: software
+title: "agent-delegation-suite: deterministic scenarios for testing AI agent delegated authority"
+abstract: >-
+  Deterministic scenarios and a reference oracle for testing whether AI agents
+  stay within delegated authority, scoring detection, enforcement and evidence
+  separately. Thirty scenarios across seven agent identity and authorization
+  threat families, including a 16-case delegation suite, with language-neutral
+  JSON fixtures and JSON Schemas.
+authors:
+  - family-names: Selvaraj
+    given-names: Staford Titus
+    orcid: "https://orcid.org/0009-0004-8227-7595"
+version: 0.1.0
+date-released: 2026-11-27
+license: MIT
+repository-code: "https://github.com/stafordtituss/agent-delegation-suite"
+keywords:
+  - AI agents
+  - agent security
+  - delegation
+  - authorization
+  - conformance testing
+  - MAESTRO
+  - OWASP

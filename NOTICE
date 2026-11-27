@@ -1,0 +1,9 @@
+agent-delegation-suite
+Copyright (c) 2026 Staford Titus Selvaraj
+
+The scenarios, schemas, oracle and evaluator were first written for, and proposed to,
+the MAESTRO Threat Analyzer (https://github.com/CloudSecurityAlliance/MAESTRO),
+which is licensed under the MIT License, Copyright (c) 2024 Distributed Apps.
+
+OWASP threat IDs and names are from "Agentic AI - Threats and Mitigations" v1.1
+(OWASP GenAI Security Project, CC BY-SA 4.0). Only IDs and names are reproduced.
