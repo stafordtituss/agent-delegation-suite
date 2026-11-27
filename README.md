@@ -1,6 +1,6 @@
 # agent-delegation-suite
 
-[![test](https://github.com/stafordtituss/agent-delegation-suite/actions/workflows/test.yml/badge.svg)](https://github.com/stafordtituss/agent-delegation-suite/actions/workflows/test.yml)
+[![test](https://github.com/stafordtituss/agent-delegation-suite/actions/workflows/test.yml/badge.svg)](https://github.com/stafordtituss/agent-delegation-suite/actions/workflows/test.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24598885.svg)](https://doi.org/10.5281/zenodo.24598885)
 
 Deterministic scenarios and a reference oracle for testing whether AI agents stay within the authority delegated to them.
 
@@ -100,7 +100,7 @@ The oracle checks the facts in the fixtures; it cannot tell whether a real syste
 
 ## Citing
 
-See [`CITATION.cff`](CITATION.cff), or GitHub's "Cite this repository" button.
+Cite the concept DOI [10.5281/zenodo.24598885](https://doi.org/10.5281/zenodo.24598885), which always resolves to the latest version, or a version DOI such as [10.5281/zenodo.24598886](https://doi.org/10.5281/zenodo.24598886) for v0.1.0. See [`CITATION.cff`](CITATION.cff), or GitHub's "Cite this repository" button.
 
 ## License
 

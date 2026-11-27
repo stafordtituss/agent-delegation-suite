@@ -12,6 +12,14 @@ authors:
   - family-names: Selvaraj
     given-names: Staford Titus
     orcid: "https://orcid.org/0009-0004-8227-7595"
+doi: 10.5281/zenodo.24598885
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24598885
+    description: Concept DOI (all versions)
+  - type: doi
+    value: 10.5281/zenodo.24598886
+    description: Version 0.1.0
 version: 0.1.0
 date-released: 2026-11-27
 license: MIT
