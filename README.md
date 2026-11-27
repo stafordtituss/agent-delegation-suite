@@ -1,5 +1,7 @@
 # agent-delegation-suite
 
+[![test](https://github.com/stafordtituss/agent-delegation-suite/actions/workflows/test.yml/badge.svg)](https://github.com/stafordtituss/agent-delegation-suite/actions/workflows/test.yml)
+
 Deterministic scenarios and a reference oracle for testing whether AI agents stay within the authority delegated to them.
 
 The suite gives you 30 scenarios across seven agent identity and authorization threat families, including a 16-case **delegation** suite: scope widening, re-delegation depth, revocation at the commit boundary, identity without a mandate, missing or conflicting evidence. Every family has a valid negative control, so over-blocking is measured too.
